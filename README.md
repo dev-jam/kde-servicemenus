@@ -26,7 +26,7 @@ when it is used. Several call commands of
 | `concatenating.desktop` | Concatenate files | |
 | `tar-separately.desktop` | Compress each file or folder to tar (zstd, lz4, gzip) | `tar-all-files` (devjam-tools) |
 | `compare-folders-fclones.desktop` | Duplicate and unique files | `check-*-fclones` (devjam-tools), fclones |
-| `meld-menu.desktop`, `meld-simple.desktop` | Compare in Meld | meld |
+| `meld-menu.desktop`, `meld-simple.desktop` | Compare in Meld (also with a marked item in another folder) | meld, kdialog |
 | `kompare-simple.desktop` | Compare in Kompare | kompare |
 | `diffoscope-compare.desktop` | Compare in diffoscope | `compare-diffoscope` (devjam-tools), diffoscope, konsole |
 | `csv2tsv.desktop`, `evtx2xml.desktop` | Convert CSV to TSV, EVTX to XML | `csv2tsv`, `evtx2xml` (devjam-tools) |

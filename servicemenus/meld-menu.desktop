@@ -1,36 +1,32 @@
+# Copyright (C) 2026 Bob Rosbag <mail@bobrosbag.nl>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Meld submenu: mark a file or folder, then compare other items with it,
+# in any folder. The mark is kept in $XDG_RUNTIME_DIR (private to the
+# user) and removed after the comparison.
 [Desktop Entry]
 Type=Service
-InitialPreference=1
-MimeType=inode/directory;application/octet-stream;
-Icon=org.gnome.Meld
-Actions=setArg1;diff;_SEPARATOR_;selected;
+MimeType=all/all;
+Actions=markFirst;compareWithMarked;_SEPARATOR_;compareSelected;
 X-KDE-Priority=TopLevel
 X-KDE-StartupNotify=false
-X-KDE-Submenu=Meld menu
-X-KDE-Submenu[de]=Meld Menü
-X-KDE-Submenu[es]=Meld menú
-X-KDE-Submenu[fr]=Meld menu
+X-KDE-Submenu=Meld
+Icon=org.gnome.Meld
 
-[Desktop Action setArg1]
-Icon=arrow-left
-Exec=echo "%U" > /tmp/meld-menu-arg1
-Name=Set file/folder
-Name[de]=Setze Datei/Ordner
-Name[es]=Marcar archivo/carpeta
-Name[fr]=Marquer le fichier/dossier
+[Desktop Action markFirst]
+Name=Mark for comparison
+Name[nl]=Markeren om te vergelijken
+Icon=bookmark-new
+Exec=sh -c 'printf "%%s\n" "$1" > "${XDG_RUNTIME_DIR:-/tmp}/meld-servicemenu-mark"' sh %F
 
-[Desktop Action diff]
-Icon=arrow-right
-Exec=ARG1=$(cat /tmp/meld-menu-arg1);meld "$ARG1" %U; rm /tmp/meld-menu-arg1;
-Name=Compare with file/folder
-Name[de]=Vergleiche mit Datei/Ordner
-Name[es]=Comparar con el archivo/carpeta marcado
-Name[fr]=Comparer avec le fichier/dossier marqué
+[Desktop Action compareWithMarked]
+Name=Compare with marked item
+Name[nl]=Vergelijken met het gemarkeerde item
+Icon=org.gnome.Meld
+Exec=sh -c 'mark="${XDG_RUNTIME_DIR:-/tmp}/meld-servicemenu-mark"; if [ ! -s "$mark" ]; then kdialog --title Meld --sorry "Nothing is marked: first choose Meld > Mark for comparison."; exit 1; fi; first=$(cat "$mark"); rm -f "$mark"; exec meld "$first" "$@"' sh %F
 
-[Desktop Action selected]
-Icon=page-2sides
-Exec=meld %U; rm /tmp/meld-menu-arg1;
-Name=Compare selected files/folder
-Name[de]=Vergleiche ausgewählte Dateien/Ordner
-Name[es]=Comparar los archivos/carpetas seleccionadas
-Name[fr]=Comparer les fichiers/dossiers sélectionnés
+[Desktop Action compareSelected]
+Name=Compare selected items
+Name[nl]=Geselecteerde items vergelijken
+Icon=org.gnome.Meld
+Exec=meld %F
