@@ -30,7 +30,6 @@ when it is used. Several call commands of
 | `kompare-simple.desktop` | Compare in Kompare | kompare |
 | `diffoscope-compare.desktop` | Compare in diffoscope | `compare-diffoscope` (devjam-tools), diffoscope, konsole |
 | `csv2tsv.desktop`, `evtx2xml.desktop` | Convert CSV to TSV, EVTX to XML | `csv2tsv`, `evtx2xml` (devjam-tools) |
-| `edf2asc.desktop` | EyeLink EDF to ASC | edf2asc (SR Research) |
 | `disk-usage.desktop` | Disk usage | k4dirstat |
 | `find-files-kfind.desktop` | Find files and folders | kfind |
 | `monitor-folder-for-activity.desktop` | Monitor a folder for activity | inotify-tools, konsole |
