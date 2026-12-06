@@ -60,10 +60,7 @@ menu.
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE), except:
-
-* `send-to-desktop.desktop`: from the Dolphin Services Easy Quick Install
-  Suite by intika (2019, https://github.com/Intika-Linux-Plasmoid),
-  GPL-3.0 according to its header.
-* `identify-image.desktop`: by piotr4@gmail.com (header "IdentifyImage
-  version 1.0"); the header states no licence.
+GPL-3.0-or-later, see [LICENSE](LICENSE), except
+`send-to-desktop.desktop`: from the Dolphin Services Easy Quick Install
+Suite by intika (2019, https://github.com/Intika-Linux-Plasmoid),
+GPL-3.0 according to its header.

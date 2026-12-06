@@ -1,18 +1,18 @@
-#IdentifyImage
-#version 1.0
-#author contact email: piotr4@gmail.com
+# Copyright (C) 2026 Bob Rosbag <mail@bobrosbag.nl>
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
+# Show ImageMagick's description of the selected images: the summary line
+# of "identify" and the full "identify -verbose" (EXIF, colour space,
+# resolution, histogram, ...).
 [Desktop Entry]
 Type=Service
-InitialPreference=28
-Icon=edit-image-face-recognize
 MimeType=image/*;
-Actions=IdentifyImage;
+Actions=identifyImage;
 X-KDE-Priority=TopLevel
 X-KDE-StartupNotify=false
-
-[Desktop Action IdentifyImage]
 Icon=edit-image-face-recognize
-Name=Identify Image
-Exec=bash -c 'imq=$(identify "%u"); imv=$(identify -verbose "%u"); imall="${imq}\n\nDetails:\n${imv}"; kdialog --title "Identify Image" --textbox /dev/stdin <<< $imall 450 580;'; 
-#kdialog --title "Identify Image" --detailedsorry "$imq" "$imv"
+
+[Desktop Action identifyImage]
+Name=Identify image
+Icon=edit-image-face-recognize
+Exec=sh -c 'out=$(mktemp) || exit 1; for img in "$@"; do { echo "== $img"; identify "$img"; echo; echo "Details:"; identify -verbose "$img"; echo; } >> "$out" 2>&1; done; kdialog --title "Identify image" --textbox "$out" 700 600; rm -f "$out"' sh %F
