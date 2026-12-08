@@ -37,7 +37,7 @@ when it is used. Several call commands of
 | `open-with-konsole.desktop` | Open Konsole here | konsole |
 | `pathname-clipboard.desktop` | Copy paths to the clipboard | `copy-quoted-paths` (devjam-tools) |
 | `send-to-desktop.desktop` | Send to Desktop (create link) | |
-| `build-deb.desktop` | Build .deb packages in dist/ (+ lintian) | `build-deb-package` ([devjam-debian-tools](https://github.com/dev-jam/debian-packages/tree/main/devjam-debian-tools)), konsole |
+| `build-deb.desktop` | Build .deb packages in dist/ (+ lintian) | `build-deb-package` ([devjam-debian-tools](https://github.com/dev-jam/debian-devjam-sources/tree/main/devjam-debian-tools)), konsole |
 
 ## Install
 
@@ -55,7 +55,7 @@ menu.
 
 * Debian: `devjam-kde-servicemenus` in the apt repository
   <https://dev-jam.github.io/debian/>. Its packaging lives in
-  <https://github.com/dev-jam/debian-packages/tree/main/devjam-kde-servicemenus>.
+  <https://github.com/dev-jam/debian-devjam-sources/tree/main/devjam-kde-servicemenus>.
 
 ## License
 
